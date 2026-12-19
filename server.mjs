@@ -4,6 +4,8 @@ import path from "node:path";
 import express from "express";
 
 const app = express();
+app.set("trust proxy", 1);
+
 const PORT = Number(process.env.PORT || 3000);
 const __dirname = path.resolve();
 
@@ -25,6 +27,11 @@ app.use(express.urlencoded({ extended: false }));
 const sessions = new Map();
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7;
 
+function isHttpsRequest(req) {
+  const xfProto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim().toLowerCase();
+  return req.secure || xfProto === "https";
+}
+
 function parseCookies(req) {
   const header = req.headers.cookie || "";
   const out = {};
@@ -33,7 +40,11 @@ function parseCookies(req) {
     if (idx === -1) continue;
     const key = part.slice(0, idx).trim();
     const val = part.slice(idx + 1).trim();
-    out[key] = decodeURIComponent(val);
+    try {
+      out[key] = decodeURIComponent(val);
+    } catch {
+      out[key] = val;
+    }
   }
   return out;
 }
@@ -54,24 +65,25 @@ function verifySignedValue(signed) {
   return value;
 }
 
-function setCookie(res, name, value, maxAgeSec) {
-  const parts = [
-    `${name}=${encodeURIComponent(value)}`,
-    "Path=/",
-    "HttpOnly",
-    "SameSite=Lax",
-    "Secure",
-  ];
-  if (typeof maxAgeSec === "number") parts.push(`Max-Age=${maxAgeSec}`);
-  res.setHeader("Set-Cookie", appendCookieHeader(res.getHeader("Set-Cookie"), parts.join("; ")));
-}
-
 function appendCookieHeader(existing, nextCookie) {
   if (!existing) return [nextCookie];
   return Array.isArray(existing) ? [...existing, nextCookie] : [existing, nextCookie];
 }
 
+function setCookie(res, name, value, maxAgeSec, isSecure = true) {
+  const parts = [
+    `${name}=${encodeURIComponent(value)}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+  ];
+  if (isSecure) parts.push("Secure");
+  if (typeof maxAgeSec === "number") parts.push(`Max-Age=${maxAgeSec}`);
+  res.setHeader("Set-Cookie", appendCookieHeader(res.getHeader("Set-Cookie"), parts.join("; ")));
+}
+
 function getOrCreateSession(req, res) {
+  const secure = isHttpsRequest(req);
   const cookies = parseCookies(req);
   const sid = verifySignedValue(cookies.mb_sid);
   if (sid && sessions.has(sid)) {
@@ -92,7 +104,7 @@ function getOrCreateSession(req, res) {
     tiktok: null,
   };
   sessions.set(newId, session);
-  setCookie(res, "mb_sid", signValue(newId), Math.floor(SESSION_TTL_MS / 1000));
+  setCookie(res, "mb_sid", signValue(newId), Math.floor(SESSION_TTL_MS / 1000), secure);
   return session;
 }
 
@@ -104,7 +116,7 @@ function generatePkcePair() {
 
 function getBaseUrl(req) {
   if (APP_BASE_URL) return APP_BASE_URL;
-  const proto = req.headers["x-forwarded-proto"] || "https";
+  const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
   const host = req.headers["x-forwarded-host"] || req.headers.host;
   return `${proto}://${host}`;
 }
@@ -167,7 +179,7 @@ async function fetchImageAsInlinePart(imageUrl) {
 }
 
 async function fetchTikTokUserProfile(accessToken) {
-  const fields = "open_id,union_id,avatar_url,display_name,bio_description";
+  const fields = "open_id,union_id,avatar_url,display_name";
   const res = await fetch(`https://open.tiktokapis.com/v2/user/info/?fields=${encodeURIComponent(fields)}`, {
     headers: { Authorization: `Bearer ${accessToken}` },
     signal: AbortSignal.timeout(10000),
@@ -362,6 +374,7 @@ app.get("/auth/tiktok/callback", async (req, res) => {
     });
     const tokenData = await tokenRes.json().catch(() => ({}));
     if (!tokenRes.ok || !tokenData.access_token) {
+      console.error("TikTok token exchange failed:", tokenData.error || tokenRes.status);
       return res.redirect(`/?tiktok_error=${encodeURIComponent(tokenData.error_description || "token_exchange_failed")}`);
     }
 
@@ -378,6 +391,7 @@ app.get("/auth/tiktok/callback", async (req, res) => {
 
     res.redirect("/?tiktok=connected");
   } catch (err) {
+    console.error("TikTok callback error:", err.message || err);
     res.redirect(`/?tiktok_error=${encodeURIComponent(err.message || "callback_error")}`);
   }
 });
@@ -392,7 +406,8 @@ app.get("/api/tiktok/me", async (req, res) => {
     const user = await fetchTikTokUserProfile(tk.accessToken);
     tk.user = user;
     res.json({ connected: true, user, videos: [] });
-  } catch {
+  } catch (err) {
+    console.error("TikTok profile refresh error:", err.message || err);
     res.json({ connected: true, user: session.tiktok.user || null, videos: [] });
   }
 });
