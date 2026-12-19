@@ -146,7 +146,7 @@ oEmbed : ${oembed ? JSON.stringify({ authorName: oembed.authorName, title: oembe
 Niche : ${niche || "non précisée"} | Vues moyennes : ${avgViews || "non précisées"} | Fréquence : ${frequency} | Symptôme : ${symptom} | Objectif : ${goal}.
 `.trim();
 
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     const aiRes = await fetch(apiUrl, {
@@ -190,14 +190,4 @@ Niche : ${niche || "non précisée"} | Vues moyennes : ${avgViews || "non préci
         ...parsedJson,
         mode: "gemini",
         reason: "",
-        sources,
-        usedAI: true,
-      },
-    });
-  } catch (err) {
-    return res.status(500).json({ error: err?.message || "Erreur serveur" });
-  }
-});
-
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`MB Automation on :${port}`));
+        sources
