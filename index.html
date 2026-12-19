@@ -6,36 +6,20 @@
 <title>MB Automation · Audit & Croissance TikTok</title>
 <style>
 :root{
-  --bg:#070b14;
-  --panel:#0f172a;
-  --panel-2:#15203b;
-  --line:#243356;
-  --accent:#22d3ee;
-  --gold:#fbbf24;
-  --green:#34d399;
-  --red:#fb7185;
-  --text:#f1f5f9;
-  --muted:#94a3b8;
+  --bg:#070b14;--panel:#0f172a;--panel-2:#15203b;--line:#243356;
+  --accent:#22d3ee;--gold:#fbbf24;--green:#34d399;--red:#fb7185;
+  --text:#f1f5f9;--muted:#94a3b8;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   background:radial-gradient(circle at top,#132042 0%,var(--bg) 55%);
-  color:var(--text);
-  line-height:1.45;
-  padding:18px 14px 64px;
+  color:var(--text);line-height:1.45;padding:18px 14px 64px;
 }
-.app{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.app{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .topbar{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
 }
 .brand h1{font-size:1.18rem;font-weight:900;letter-spacing:.03em}
 .brand h1 span{color:var(--accent)}
@@ -45,68 +29,48 @@ body{
   background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);
   border-radius:999px;padding:5px 11px;
 }
-.badge.warn{
-  color:var(--gold);background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4);
-}
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px;
-}
-.card h2{font-size:1rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.badge.warn{color:var(--gold);background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{font-size:1rem;margin-bottom:12px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.grid-2{grid-template-columns:1fr}}
 label.field{display:flex;flex-direction:column;gap:6px;font-size:.84rem;color:var(--muted);font-weight:600}
-input,select,textarea{
+input,select{
   font:inherit;color:var(--text);background:#090f1d;border:1px solid var(--line);
   border-radius:11px;padding:11px 12px;outline:none;width:100%;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-button{
-  font:inherit;font-weight:800;cursor:pointer;border:none;border-radius:12px;
-  padding:12px 16px;transition:transform .08s ease,opacity .15s ease;
-}
-button:active{transform:scale(.98)}
+input:focus,select:focus{border-color:var(--accent)}
+button{font:inherit;font-weight:800;cursor:pointer;border:none;border-radius:12px;padding:12px 16px}
 button:disabled{opacity:.6;cursor:not-allowed}
-.btn-primary{
-  background:linear-gradient(135deg,var(--accent),#3b82f6);
-  color:#04101f;width:100%;margin-top:12px;font-size:.96rem;
-}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#3b82f6);color:#04101f;width:100%;margin-top:12px;font-size:.96rem}
 .btn-sm{padding:8px 12px;font-size:.82rem;border-radius:9px;background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
 .status{font-size:.84rem;color:var(--gold);margin-top:8px;min-height:1.2em;font-weight:600}
-.oembed-box{
-  display:flex;gap:12px;align-items:center;background:#090f1d;border:1px solid var(--line);
-  border-radius:12px;padding:12px;margin-bottom:12px;
+.preview-grid{display:grid;grid-template-columns:220px 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:720px){.preview-grid{grid-template-columns:1fr}}
+.media-box{
+  background:#090f1d;border:1px solid var(--line);border-radius:12px;padding:10px;
+  display:flex;flex-direction:column;gap:8px;align-items:center;
 }
-.oembed-box img{width:68px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.oembed-meta{font-size:.86rem;display:flex;flex-direction:column;gap:4px}
-.oembed-meta b{color:var(--accent)}
+.media-box img{width:100%;max-height:280px;object-fit:cover;border-radius:8px}
+.embed-wrap{
+  background:#090f1d;border:1px solid var(--line);border-radius:12px;padding:10px;
+  overflow:auto;max-height:460px;
+}
+.profile-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.profile-links a{color:var(--accent);font-size:.84rem;text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:9px;background:var(--panel-2)}
 .score-row{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
 .score-circle{
-  width:78px;height:78px;border-radius:50%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  border:3px solid var(--accent);background:rgba(34,211,238,.08);
-  font-weight:900;font-size:1.35rem;flex:0 0 auto;
+  width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--accent);background:rgba(34,211,238,.08);font-weight:900;font-size:1.35rem;flex:0 0 auto;
 }
 .score-circle small{font-size:.66rem;color:var(--muted);font-weight:600}
 .list{padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:#dce7f7}
-.box{
-  background:#090f1d;border:1px dashed #334a78;border-radius:11px;
-  padding:12px;font-size:.89rem;white-space:pre-line;color:#fde68a;margin-top:8px;
-}
+.box{background:#090f1d;border:1px dashed #334a78;border-radius:11px;padding:12px;font-size:.89rem;white-space:pre-line;color:#fde68a;margin-top:8px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tag{
-  background:rgba(34,211,238,.12);color:var(--accent);border:1px solid rgba(34,211,238,.35);
-  padding:5px 10px;border-radius:999px;font-size:.82rem;font-weight:700;
-}
+.tag{background:rgba(34,211,238,.12);color:var(--accent);border:1px solid rgba(34,211,238,.35);padding:5px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.history-item{
-  background:#090f1d;border:1px solid var(--line);border-radius:11px;padding:10px 12px;
-  display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem;margin-top:8px;
-}
+.history-item{background:#090f1d;border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem;margin-top:8px}
 .hidden{display:none}
-.sources a{color:var(--accent);font-size:.82rem;display:block;margin-top:4px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -114,22 +78,27 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <header class="topbar">
     <div class="brand">
       <h1><span>MB</span> Automation</h1>
-      <p>Audit TikTok par lien public · Diagnostic « Faibles vues » & Plan 7 jours</p>
+      <p>Aperçu profil & vidéo TikTok · Vision miniature + audit ancré</p>
     </div>
-    <span class="badge" id="modeBadge">● TikTok · Analyse en ligne</span>
+    <span class="badge" id="modeBadge">● TikTok · Prêt</span>
   </header>
 
   <section class="card">
-    <h2>1 · Lien public TikTok & contexte du compte</h2>
+    <h2>1 · Lien public TikTok & contexte réel</h2>
     <label class="field">
       Lien d'une vidéo ou d'un profil TikTok
       <input type="url" id="ttUrl" placeholder="https://www.tiktok.com/@pseudo/video/1234567890">
     </label>
 
+    <label class="field" style="margin-top:12px">
+      Ce qu'il se passe vraiment dans les 3 premières secondes (texte écran, action, cadrage)
+      <input type="text" id="first3Seconds" placeholder="Ex : gros plan visage + texte blanc '3 erreurs en C' sans musique">
+    </label>
+
     <div class="grid-2" style="margin-top:12px">
       <label class="field">
         Niche / thématique
-        <input type="text" id="niche" placeholder="Ex : motivation, cuisine rapide, tech, business">
+        <input type="text" id="niche" placeholder="Ex : tech, motivation, cuisine">
       </label>
       <label class="field">
         Moyenne de vues (5 à 10 dernières vidéos)
@@ -155,19 +124,25 @@ button:disabled{opacity:.6;cursor:not-allowed}
       </label>
     </div>
 
-    <button class="btn-primary" id="btnAnalyze">⚡ Analyser le compte & générer le plan</button>
+    <button class="btn-primary" id="btnAnalyze">⚡ Charger l'aperçu & auditer</button>
     <div class="status" id="status"></div>
   </section>
 
   <section class="card hidden" id="resultCard">
-    <h2>2 · Résultat de l'audit</h2>
+    <h2>2 · Profil / Vidéo inspectés & Diagnostic</h2>
 
-    <div class="oembed-box hidden" id="oembedBox">
-      <img id="oeThumb" alt="Miniature TikTok">
-      <div class="oembed-meta">
-        <b id="oeAuthor"></b>
-        <span id="oeTitle"></span>
-        <span id="oeTags" style="color:var(--muted)"></span>
+    <div class="preview-grid">
+      <div class="media-box">
+        <img id="oeThumb" alt="Miniature TikTok" class="hidden">
+        <div id="oeAuthor" style="font-weight:800;color:var(--accent);font-size:.9rem"></div>
+        <div id="oeTitle" style="font-size:.82rem;color:#dce7f7;text-align:center"></div>
+        <div class="profile-links">
+          <a id="linkProfile" href="#" target="_blank" rel="noopener noreferrer" class="hidden">Voir le profil</a>
+          <a id="linkVideo" href="#" target="_blank" rel="noopener noreferrer" class="hidden">Ouvrir la vidéo</a>
+        </div>
+      </div>
+      <div class="embed-wrap" id="embedWrap">
+        <span style="font-size:.84rem;color:var(--muted)">Lecteur intégré indisponible pour ce lien (utilise les liens ci-contre pour ouvrir sur TikTok).</span>
       </div>
     </div>
 
@@ -197,118 +172,112 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
     <div class="tags" id="tagsBox"></div>
 
-    <div class="sources" id="sourcesBox" style="margin-top:12px"></div>
-
     <div class="row">
       <button class="btn-sm" id="btnAltAngles">🔄 Autres angles</button>
-      <button class="btn-sm" id="btnCopyAll">📋 Copier le rapport complet</button>
-      <button class="btn-sm" id="btnSaveTest">💾 Sauvegarder dans le suivi</button>
+      <button class="btn-sm" id="btnCopyAll">📋 Copier le rapport</button>
+      <button class="btn-sm" id="btnSaveTest">💾 Sauvegarder</button>
     </div>
   </section>
 
   <section class="card">
     <h2>3 · Suivi de mes tests</h2>
-    <div id="historyList"><span style="font-size:.84rem;color:var(--muted)">Aucun audit sauvegardé pour l'instant.</span></div>
+    <div id="historyList"><span style="font-size:.84rem;color:var(--muted)">Aucun audit sauvegardé.</span></div>
   </section>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-let lastAudit=null;
-let variation=1;
-let seenHooks=[];
-let lastContextKey="";
+let lastAudit=null, variation=1, seenHooks=[], lastKey="";
 
-function copyText(txt){
-  if(navigator.clipboard&&window.isSecureContext){
-    navigator.clipboard.writeText(txt).then(()=>{$("status").textContent="Copié ✔";setTimeout(()=>$("status").textContent="",1800)});
+function injectEmbed(html){
+  const wrap=$("embedWrap");
+  wrap.innerHTML="";
+  if(!html){
+    wrap.innerHTML='<span style="font-size:.84rem;color:var(--muted)">Lecteur intégré indisponible pour ce lien.</span>';
+    return;
+  }
+  const tmp=document.createElement("div");
+  tmp.innerHTML=html;
+  const scripts=[...tmp.querySelectorAll("script")];
+  scripts.forEach(s=>s.remove());
+  wrap.appendChild(tmp);
+  for(const s of scripts){
+    const ns=document.createElement("script");
+    ns.src=s.src;
+    ns.async=true;
+    wrap.appendChild(ns);
   }
 }
 
 async function runAudit(isVariation=false){
   const payload={
     url:$("ttUrl").value.trim(),
+    first3Seconds:$("first3Seconds").value.trim(),
     niche:$("niche").value.trim(),
     avgViews:$("avgViews").value.trim(),
     frequency:$("frequency").value,
     symptom:$("symptom").value,
     lang:"fr"
   };
+  const key=JSON.stringify(payload);
+  if(key!==lastKey){variation=1;seenHooks=[];lastKey=key;}
+  else if(isVariation){variation+=1;}
 
-  const contextKey=`${payload.url}|${payload.niche}|${payload.avgViews}|${payload.frequency}|${payload.symptom}`;
-  if(contextKey!==lastContextKey){
-    variation=1;
-    seenHooks=[];
-    lastContextKey=contextKey;
-  }else if(isVariation){
-    variation+=1;
-  }
-
-  const body={
-    ...payload,
-    variation,
-    previousHooks:seenHooks.slice(-6)
-  };
-
-  $("status").textContent=`Analyse en cours (variante #${variation})…`;
-  $("btnAnalyze").disabled=true;
-  $("btnAltAngles").disabled=true;
+  $("status").textContent=`Inspection & analyse (variante #${variation})…`;
+  $("btnAnalyze").disabled=$("btnAltAngles").disabled=true;
 
   try{
     const res=await fetch("/api/analyze",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(body)
+      body:JSON.stringify({...payload,variation,previousHooks:seenHooks.slice(-6)})
     });
     const data=await res.json();
     if(!res.ok)throw new Error(data.error||"Erreur serveur");
 
-    const hooks=Array.isArray(data.report?.hooks)?data.report.hooks:[];
-    for(const h of hooks){
-      if(h && !seenHooks.includes(h))seenHooks.push(h);
+    for(const h of (data.report?.hooks||[])){
+      if(h&&!seenHooks.includes(h))seenHooks.push(h);
     }
-
     lastAudit={payload,data,variation,date:new Date().toLocaleDateString("fr-FR")};
     renderResult(data,variation);
-
-    const isFallback=data.report?.mode==="fallback";
-    $("status").textContent=isFallback
-      ? `Analyse terminée en mode secours (variante #${variation}).`
-      : `Analyse IA terminée ✔ (variante #${variation})`;
+    $("status").textContent=data.report?.mode==="fallback"
+      ? `Terminé en mode secours (variante #${variation})`
+      : `Analyse terminée ✔ (variante #${variation})`;
   }catch(e){
     $("status").textContent="Erreur : "+e.message;
   }finally{
-    $("btnAnalyze").disabled=false;
-    $("btnAltAngles").disabled=false;
+    $("btnAnalyze").disabled=$("btnAltAngles").disabled=false;
   }
 }
 
-$("btnAnalyze").onclick=()=>runAudit(false);
-$("btnAltAngles").onclick=()=>runAudit(true);
-
-function renderResult({oembed,report},varNum){
+function renderResult({parsed,oembed,report},varNum){
   $("resultCard").classList.remove("hidden");
 
-  if(oembed&&oembed.ok){
-    $("oembedBox").classList.remove("hidden");
-    $("oeThumb").src=oembed.thumbnailUrl||"";
-    $("oeThumb").style.display=oembed.thumbnailUrl?"block":"none";
-    $("oeAuthor").textContent=oembed.authorName||"Créateur TikTok";
-    $("oeTitle").textContent=oembed.title||"(Sans description)";
-    $("oeTags").textContent=(oembed.hashtags||[]).join(" ");
+  if(oembed?.thumbnailUrl){
+    $("oeThumb").src=oembed.thumbnailUrl;
+    $("oeThumb").classList.remove("hidden");
   }else{
-    $("oembedBox").classList.add("hidden");
+    $("oeThumb").classList.add("hidden");
   }
+  $("oeAuthor").textContent=oembed?.authorName || parsed?.handle || "Compte TikTok";
+  $("oeTitle").textContent=oembed?.title || "Aucune légende publique récupérée";
+
+  const profileUrl=oembed?.authorUrl || parsed?.profileUrl || "";
+  if(profileUrl){$("linkProfile").href=profileUrl;$("linkProfile").classList.remove("hidden");}
+  else{$("linkProfile").classList.add("hidden");}
+
+  if(parsed?.normalized){$("linkVideo").href=parsed.normalized;$("linkVideo").classList.remove("hidden");}
+  else{$("linkVideo").classList.add("hidden");}
+
+  injectEmbed(oembed?.embedHtml||"");
 
   const isFallback=report.mode==="fallback";
-  $("modeBadge").textContent=isFallback ? "● Mode secours (sans IA)" : "● Analyse IA + Web";
+  $("modeBadge").textContent=isFallback ? "● Mode secours" : (report.visionUsed ? "● IA + Miniature" : "● IA + Texte");
   $("modeBadge").className=isFallback ? "badge warn" : "badge";
 
   $("scoreVal").textContent=report.score ?? "--";
   $("summaryText").textContent=report.summary || "";
-  $("modeNote").textContent=report.usedAI
-    ? `Analyse IA + recherche Web en direct · Variante #${varNum}`
-    : `Mode secours actif · Variante #${varNum}`;
+  $("modeNote").textContent=`Preuve : ${report.evidenceLevel || "declared_only"} · Variante #${varNum}`;
   $("reasonNote").textContent=report.reason ? `Détail : ${report.reason}` : "";
 
   $("issuesList").innerHTML=(report.issues||[]).map(i=>`<li>${i}</li>`).join("");
@@ -317,48 +286,35 @@ function renderResult({oembed,report},varNum){
   $("scriptBox").textContent=report.script||"";
   $("descBox").textContent=report.description||"";
   $("tagsBox").innerHTML=(report.hashtags||[]).map(t=>`<span class="tag">${t}</span>`).join("");
-
-  if((report.sources||[]).length){
-    $("sourcesBox").innerHTML='<b style="font-size:.82rem;color:var(--muted)">Sources Web :</b>'+
-      report.sources.map(u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`).join("");
-  }else{
-    $("sourcesBox").innerHTML="";
-  }
 }
+
+$("btnAnalyze").onclick=()=>runAudit(false);
+$("btnAltAngles").onclick=()=>runAudit(true);
 
 $("btnCopyAll").onclick=()=>{
   if(!lastAudit)return;
   const r=lastAudit.data.report;
-  const text=`MB Automation (Variante #${lastAudit.variation}) · Score ${r.score}/100\n${r.summary}\n\nBlocages:\n- ${(r.issues||[]).join("\n- ")}\n\nPlan 7 jours:\n- ${(r.plan7Days||[]).join("\n- ")}\n\nHooks:\n- ${(r.hooks||[]).join("\n- ")}\n\nScript:\n${r.script}\n\nDescription:\n${r.description}\n${(r.hashtags||[]).join(" ")}`;
-  copyText(text);
+  const txt=`MB Automation · Score ${r.score}/100\n${r.summary}\n\nBlocages:\n- ${(r.issues||[]).join("\n- ")}\n\nPlan 7 jours:\n- ${(r.plan7Days||[]).join("\n- ")}\n\nHooks:\n- ${(r.hooks||[]).join("\n- ")}\n\nScript:\n${r.script}\n\nDescription:\n${r.description}\n${(r.hashtags||[]).join(" ")}`;
+  navigator.clipboard?.writeText(txt);
+  $("status").textContent="Copié ✔";
 };
 
-const STORE="mb_automation_history_v1";
-function loadHistory(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch{return[]}}
+const STORE="mb_automation_history_v2";
 function renderHistory(){
-  const list=loadHistory();
-  if(!list.length){$("historyList").innerHTML='<span style="font-size:.84rem;color:var(--muted)">Aucun audit sauvegardé pour l\'instant.</span>';return}
-  $("historyList").innerHTML=list.map((h,idx)=>`
+  const list=JSON.parse(localStorage.getItem(STORE)||"[]");
+  if(!list.length){$("historyList").innerHTML='<span style="font-size:.84rem;color:var(--muted)">Aucun audit sauvegardé.</span>';return;}
+  $("historyList").innerHTML=list.map((h,i)=>`
     <div class="history-item">
-      <div>
-        <b>${h.niche||"TikTok"}</b> · Score ${h.score}/100 · Var #${h.variation||1}<br>
-        <span style="color:var(--muted)">${h.date} · ${h.url||"Sans lien"}</span>
-      </div>
-      <button class="btn-sm" onclick="removeHist(${idx})">✕</button>
+      <div><b>${h.handle||h.niche||"TikTok"}</b> · Score ${h.score}/100<br><span style="color:var(--muted)">${h.date}</span></div>
+      <button class="btn-sm" onclick="delHist(${i})">✕</button>
     </div>
   `).join("");
 }
-window.removeHist=i=>{const l=loadHistory();l.splice(i,1);localStorage.setItem(STORE,JSON.stringify(l));renderHistory()};
+window.delHist=i=>{const l=JSON.parse(localStorage.getItem(STORE)||"[]");l.splice(i,1);localStorage.setItem(STORE,JSON.stringify(l));renderHistory();};
 $("btnSaveTest").onclick=()=>{
   if(!lastAudit)return;
-  const l=loadHistory();
-  l.unshift({
-    date:lastAudit.date,
-    niche:lastAudit.payload.niche,
-    url:lastAudit.payload.url,
-    score:lastAudit.data.report.score,
-    variation:lastAudit.variation
-  });
+  const l=JSON.parse(localStorage.getItem(STORE)||"[]");
+  l.unshift({date:lastAudit.date,handle:lastAudit.data.parsed?.handle,niche:lastAudit.payload.niche,score:lastAudit.data.report.score});
   localStorage.setItem(STORE,JSON.stringify(l.slice(0,20)));
   renderHistory();
 };
