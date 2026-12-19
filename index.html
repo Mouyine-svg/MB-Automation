@@ -24,14 +24,27 @@ body{
 .brand h1{font-size:1.18rem;font-weight:900;letter-spacing:.03em}
 .brand h1 span{color:var(--accent)}
 .brand p{font-size:.84rem;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge{
   font-size:.76rem;font-weight:700;color:var(--green);
   background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);
   border-radius:999px;padding:5px 11px;
 }
 .badge.warn{color:var(--gold);background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4)}
+.btn-link{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  font-size:.82rem;font-weight:800;color:#04101f;
+  background:linear-gradient(135deg,var(--accent),#3b82f6);
+  padding:8px 13px;border-radius:10px;
+}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 .card h2{font-size:1rem;margin-bottom:12px}
+.account-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:#090f1d;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;
+}
+.account-info{display:flex;align-items:center;gap:10px}
+.account-info img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.grid-2{grid-template-columns:1fr}}
 label.field{display:flex;flex-direction:column;gap:6px;font-size:.84rem;color:var(--muted);font-weight:600}
@@ -70,6 +83,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .tag{background:rgba(34,211,238,.12);color:var(--accent);border:1px solid rgba(34,211,238,.35);padding:5px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .history-item{background:#090f1d;border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem;margin-top:8px}
+footer{text-align:center;font-size:.82rem;color:var(--muted);margin-top:4px}
+footer a{color:var(--accent);text-decoration:none}
 .hidden{display:none}
 </style>
 </head>
@@ -78,13 +93,36 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <header class="topbar">
     <div class="brand">
       <h1><span>MB</span> Automation</h1>
-      <p>Aperçu profil & vidéo TikTok · Vision miniature + audit ancré</p>
+      <p>Connexion TikTok OAuth · Aperçu profil/vidéo · Audit ancré</p>
     </div>
-    <span class="badge" id="modeBadge">● TikTok · Prêt</span>
+    <div class="top-actions">
+      <span class="badge warn" id="modeBadge">● TikTok · Déconnecté</span>
+      <a class="btn-link" id="btnConnectTikTok" href="/auth/tiktok">Se connecter avec TikTok</a>
+      <button class="btn-sm hidden" id="btnLogoutTikTok" type="button">Déconnecter</button>
+    </div>
   </header>
 
   <section class="card">
-    <h2>1 · Lien public TikTok & contexte réel</h2>
+    <h2>1 · Compte connecté & contexte vidéo</h2>
+
+    <div class="account-bar" id="accountBar">
+      <div class="account-info">
+        <img id="acctAvatar" src="" alt="Avatar TikTok" class="hidden">
+        <div>
+          <div id="acctName" style="font-weight:800;font-size:.92rem">Mode lien public (aucun compte OAuth connecté)</div>
+          <div id="acctBio" style="font-size:.8rem;color:var(--muted)">Connecte ton compte TikTok pour importer tes vidéos récentes et leurs stats.</div>
+        </div>
+      </div>
+      <div id="acctStats" style="font-size:.8rem;color:var(--accent);font-weight:700"></div>
+    </div>
+
+    <label class="field hidden" id="videoSelectWrap" style="margin-bottom:12px">
+      Choisir une vidéo de ton compte connecté (stats réelles)
+      <select id="videoSelect">
+        <option value="">-- Utiliser un lien manuel ci-dessous --</option>
+      </select>
+    </label>
+
     <label class="field">
       Lien d'une vidéo ou d'un profil TikTok
       <input type="url" id="ttUrl" placeholder="https://www.tiktok.com/@pseudo/video/1234567890">
@@ -124,7 +162,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
       </label>
     </div>
 
-    <button class="btn-primary" id="btnAnalyze">⚡ Charger l'aperçu & auditer</button>
+    <button class="btn-primary" id="btnAnalyze" type="button">⚡ Charger l'aperçu & auditer</button>
     <div class="status" id="status"></div>
   </section>
 
@@ -142,7 +180,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
         </div>
       </div>
       <div class="embed-wrap" id="embedWrap">
-        <span style="font-size:.84rem;color:var(--muted)">Lecteur intégré indisponible pour ce lien (utilise les liens ci-contre pour ouvrir sur TikTok).</span>
+        <span style="font-size:.84rem;color:var(--muted)">Lecteur intégré indisponible pour ce lien.</span>
       </div>
     </div>
 
@@ -173,9 +211,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <div class="tags" id="tagsBox"></div>
 
     <div class="row">
-      <button class="btn-sm" id="btnAltAngles">🔄 Autres angles</button>
-      <button class="btn-sm" id="btnCopyAll">📋 Copier le rapport</button>
-      <button class="btn-sm" id="btnSaveTest">💾 Sauvegarder</button>
+      <button class="btn-sm" id="btnAltAngles" type="button">🔄 Autres angles</button>
+      <button class="btn-sm" id="btnCopyAll" type="button">📋 Copier le rapport</button>
+      <button class="btn-sm" id="btnSaveTest" type="button">💾 Sauvegarder</button>
     </div>
   </section>
 
@@ -183,17 +221,17 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <h2>3 · Suivi de mes tests</h2>
     <div id="historyList"><span style="font-size:.84rem;color:var(--muted)">Aucun audit sauvegardé.</span></div>
   </section>
-  <footer style="text-align:center;font-size:.82rem;color:var(--muted);margin-top:8px">
-  <a href="/terms" style="color:var(--accent);text-decoration:none">Conditions d'utilisation</a>
-  ·
-  <a href="/privacy" style="color:var(--accent);text-decoration:none">Politique de confidentialité</a>
-</footer>
 
+  <footer>
+    <a href="/terms">Conditions d'utilisation</a>
+    ·
+    <a href="/privacy">Politique de confidentialité</a>
+  </footer>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-let lastAudit=null, variation=1, seenHooks=[], lastKey="";
+let lastAudit=null, variation=1, seenHooks=[], lastKey="", connectedVideos=[];
 
 function injectEmbed(html){
   const wrap=$("embedWrap");
@@ -215,8 +253,71 @@ function injectEmbed(html){
   }
 }
 
+async function loadTikTokSession(){
+  try{
+    const res=await fetch("/api/tiktok/me");
+    const data=await res.json();
+    if(!data.connected){
+      $("btnConnectTikTok").classList.remove("hidden");
+      $("btnLogoutTikTok").classList.add("hidden");
+      $("videoSelectWrap").classList.add("hidden");
+      $("modeBadge").textContent="● TikTok · Déconnecté";
+      $("modeBadge").className="badge warn";
+      $("acctName").textContent="Mode lien public (aucun compte OAuth connecté)";
+      $("acctBio").textContent="Connecte ton compte TikTok pour importer tes vidéos récentes et leurs stats.";
+      $("acctStats").textContent="";
+      $("acctAvatar").classList.add("hidden");
+      return;
+    }
+
+    $("btnConnectTikTok").classList.add("hidden");
+    $("btnLogoutTikTok").classList.remove("hidden");
+    $("modeBadge").textContent="● TikTok · Connecté";
+    $("modeBadge").className="badge";
+
+    const u=data.user||{};
+    $("acctName").textContent=u.display_name || "Compte TikTok connecté";
+    $("acctBio").textContent=u.bio_description || "Session OAuth active";
+    if(u.avatar_url){$("acctAvatar").src=u.avatar_url;$("acctAvatar").classList.remove("hidden");}
+
+    connectedVideos=Array.isArray(data.videos)?data.videos:[];
+    $("acctStats").textContent=`${connectedVideos.length} vidéo(s) chargée(s)`;
+
+    const sel=$("videoSelect");
+    sel.innerHTML='<option value="">-- Utiliser un lien manuel ci-dessous --</option>';
+    for(const v of connectedVideos){
+      const label=(v.title || v.video_description || `Vidéo ${v.id}`).slice(0,55);
+      const views=v.view_count ?? 0;
+      const likes=v.like_count ?? 0;
+      const opt=document.createElement("option");
+      opt.value=String(v.id);
+      opt.textContent=`${label} (${views} vues · ${likes} likes)`;
+      sel.appendChild(opt);
+    }
+    $("videoSelectWrap").classList.toggle("hidden", connectedVideos.length===0);
+  }catch{
+    $("status").textContent="Impossible de vérifier la session TikTok.";
+  }
+}
+
+$("videoSelect").onchange=()=>{
+  const vid=$("videoSelect").value;
+  const found=connectedVideos.find(v=>String(v.id)===vid);
+  if(found){
+    if(found.share_url)$("ttUrl").value=found.share_url;
+    if(found.view_count!==undefined)$("avgViews").value=found.view_count;
+  }
+};
+
+$("btnLogoutTikTok").onclick=async()=>{
+  await fetch("/api/tiktok/logout",{method:"POST"});
+  connectedVideos=[];
+  await loadTikTokSession();
+};
+
 async function runAudit(isVariation=false){
   const payload={
+    selectedVideoId:$("videoSelect").value,
     url:$("ttUrl").value.trim(),
     first3Seconds:$("first3Seconds").value.trim(),
     niche:$("niche").value.trim(),
@@ -256,23 +357,23 @@ async function runAudit(isVariation=false){
   }
 }
 
-function renderResult({parsed,oembed,report},varNum){
+function renderResult({parsed,oembed,facts,report},varNum){
   $("resultCard").classList.remove("hidden");
 
-  if(oembed?.thumbnailUrl){
-    $("oeThumb").src=oembed.thumbnailUrl;
-    $("oeThumb").classList.remove("hidden");
-  }else{
-    $("oeThumb").classList.add("hidden");
-  }
-  $("oeAuthor").textContent=oembed?.authorName || parsed?.handle || "Compte TikTok";
-  $("oeTitle").textContent=oembed?.title || "Aucune légende publique récupérée";
+  const selected=connectedVideos.find(v=>String(v.id)===String($("videoSelect").value));
+  const thumb=selected?.cover_image_url || oembed?.thumbnailUrl || "";
+  if(thumb){$("oeThumb").src=thumb;$("oeThumb").classList.remove("hidden");}
+  else{$("oeThumb").classList.add("hidden");}
 
-  const profileUrl=oembed?.authorUrl || parsed?.profileUrl || "";
+  $("oeAuthor").textContent=facts?.handle || oembed?.authorName || parsed?.handle || "Compte TikTok";
+  $("oeTitle").textContent=facts?.caption || oembed?.title || "Aucune légende publique récupérée";
+
+  const profileUrl=facts?.profileUrl || oembed?.authorUrl || parsed?.profileUrl || "";
   if(profileUrl){$("linkProfile").href=profileUrl;$("linkProfile").classList.remove("hidden");}
   else{$("linkProfile").classList.add("hidden");}
 
-  if(parsed?.normalized){$("linkVideo").href=parsed.normalized;$("linkVideo").classList.remove("hidden");}
+  const videoUrl=selected?.share_url || parsed?.normalized || "";
+  if(videoUrl){$("linkVideo").href=videoUrl;$("linkVideo").classList.remove("hidden");}
   else{$("linkVideo").classList.add("hidden");}
 
   injectEmbed(oembed?.embedHtml||"");
@@ -283,7 +384,9 @@ function renderResult({parsed,oembed,report},varNum){
 
   $("scoreVal").textContent=report.score ?? "--";
   $("summaryText").textContent=report.summary || "";
-  $("modeNote").textContent=`Preuve : ${report.evidenceLevel || "declared_only"} · Variante #${varNum}`;
+  const f=facts||{};
+  $("modeNote").textContent=
+    `Preuve : ${report.evidenceLevel || f.evidenceLevel || "declared_only"} · Niche : ${f.niche || "non précisée"} · Légende : ${f.caption ? "lue" : "absente"} · Var #${varNum}`;
   $("reasonNote").textContent=report.reason ? `Détail : ${report.reason}` : "";
 
   $("issuesList").innerHTML=(report.issues||[]).map(i=>`<li>${i}</li>`).join("");
@@ -305,7 +408,7 @@ $("btnCopyAll").onclick=()=>{
   $("status").textContent="Copié ✔";
 };
 
-const STORE="mb_automation_history_v2";
+const STORE="mb_automation_history_v3";
 function renderHistory(){
   const list=JSON.parse(localStorage.getItem(STORE)||"[]");
   if(!list.length){$("historyList").innerHTML='<span style="font-size:.84rem;color:var(--muted)">Aucun audit sauvegardé.</span>';return;}
@@ -320,11 +423,13 @@ window.delHist=i=>{const l=JSON.parse(localStorage.getItem(STORE)||"[]");l.splic
 $("btnSaveTest").onclick=()=>{
   if(!lastAudit)return;
   const l=JSON.parse(localStorage.getItem(STORE)||"[]");
-  l.unshift({date:lastAudit.date,handle:lastAudit.data.parsed?.handle,niche:lastAudit.payload.niche,score:lastAudit.data.report.score});
+  l.unshift({date:lastAudit.date,handle:lastAudit.data.facts?.handle||lastAudit.data.parsed?.handle,niche:lastAudit.payload.niche,score:lastAudit.data.report.score});
   localStorage.setItem(STORE,JSON.stringify(l.slice(0,20)));
   renderHistory();
 };
+
 renderHistory();
+loadTikTokSession();
 </script>
 </body>
 </html>
