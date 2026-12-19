@@ -80,7 +80,7 @@ function buildFallbackReport({ parsed, oembed, niche, avgViews, frequency, sympt
     score: views >= 2000 ? 74 : views > 350 ? 60 : 48,
     summary: `Diagnostic de secours (variante #${variation}) pour ${parsed.handle || "le compte"} en ${niche || "niche libre"}.`,
     issues: [
-      "Sans clé Gemini active côté serveur, l'analyse ne croise pas les tendances Web en direct.",
+      "Sans clé Gemini active côté serveur, l'analyse reste limitée aux règles locales.",
       oembed?.ok
         ? "Métadonnées vidéo récupérées, mais l'interprétation fine reste limitée aux règles locales."
         : "Lien de profil ou oEmbed indisponible : seuls les chiffres déclarés ont été pris en compte.",
@@ -154,7 +154,6 @@ Niche : ${niche || "non précisée"} | Vues moyennes : ${avgViews || "non préci
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
         generationConfig: {
           responseMimeType: "application/json",
           temperature: Math.min(1.15, 0.8 + (varNum - 1) * 0.1),
@@ -181,16 +180,13 @@ Niche : ${niche || "non précisée"} | Vues moyennes : ${avgViews || "non préci
       return res.json({ oembed, report });
     }
 
-    const chunks = candidate?.groundingMetadata?.groundingChunks || [];
-    const sources = [...new Set(chunks.map((c) => c?.web?.uri).filter(Boolean))];
-
     return res.json({
       oembed,
       report: {
         ...parsedJson,
         mode: "gemini",
         reason: "",
-        sources,
+        sources: [],
         usedAI: true,
       },
     });
