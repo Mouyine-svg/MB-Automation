@@ -1,435 +1,498 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MB Automation · Audit & Croissance TikTok</title>
-<style>
-:root{
-  --bg:#070b14;--panel:#0f172a;--panel-2:#15203b;--line:#243356;
-  --accent:#22d3ee;--gold:#fbbf24;--green:#34d399;--red:#fb7185;
-  --text:#f1f5f9;--muted:#94a3b8;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  background:radial-gradient(circle at top,#132042 0%,var(--bg) 55%);
-  color:var(--text);line-height:1.45;padding:18px 14px 64px;
-}
-.app{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.topbar{
-  background:var(--panel);border:1px solid var(--line);border-radius:16px;
-  padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-}
-.brand h1{font-size:1.18rem;font-weight:900;letter-spacing:.03em}
-.brand h1 span{color:var(--accent)}
-.brand p{font-size:.84rem;color:var(--muted)}
-.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.badge{
-  font-size:.76rem;font-weight:700;color:var(--green);
-  background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);
-  border-radius:999px;padding:5px 11px;
-}
-.badge.warn{color:var(--gold);background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4)}
-.btn-link{
-  display:inline-flex;align-items:center;gap:6px;text-decoration:none;
-  font-size:.82rem;font-weight:800;color:#04101f;
-  background:linear-gradient(135deg,var(--accent),#3b82f6);
-  padding:8px 13px;border-radius:10px;
-}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.card h2{font-size:1rem;margin-bottom:12px}
-.account-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  background:#090f1d;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;
-}
-.account-info{display:flex;align-items:center;gap:10px}
-.account-info img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:640px){.grid-2{grid-template-columns:1fr}}
-label.field{display:flex;flex-direction:column;gap:6px;font-size:.84rem;color:var(--muted);font-weight:600}
-input,select{
-  font:inherit;color:var(--text);background:#090f1d;border:1px solid var(--line);
-  border-radius:11px;padding:11px 12px;outline:none;width:100%;
-}
-input:focus,select:focus{border-color:var(--accent)}
-button{font:inherit;font-weight:800;cursor:pointer;border:none;border-radius:12px;padding:12px 16px}
-button:disabled{opacity:.6;cursor:not-allowed}
-.btn-primary{background:linear-gradient(135deg,var(--accent),#3b82f6);color:#04101f;width:100%;margin-top:12px;font-size:.96rem}
-.btn-sm{padding:8px 12px;font-size:.82rem;border-radius:9px;background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
-.status{font-size:.84rem;color:var(--gold);margin-top:8px;min-height:1.2em;font-weight:600}
-.preview-grid{display:grid;grid-template-columns:220px 1fr;gap:14px;margin-bottom:14px}
-@media(max-width:720px){.preview-grid{grid-template-columns:1fr}}
-.media-box{
-  background:#090f1d;border:1px solid var(--line);border-radius:12px;padding:10px;
-  display:flex;flex-direction:column;gap:8px;align-items:center;
-}
-.media-box img{width:100%;max-height:280px;object-fit:cover;border-radius:8px}
-.embed-wrap{
-  background:#090f1d;border:1px solid var(--line);border-radius:12px;padding:10px;
-  overflow:auto;max-height:460px;
-}
-.profile-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.profile-links a{color:var(--accent);font-size:.84rem;text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:9px;background:var(--panel-2)}
-.score-row{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
-.score-circle{
-  width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  border:3px solid var(--accent);background:rgba(34,211,238,.08);font-weight:900;font-size:1.35rem;flex:0 0 auto;
-}
-.score-circle small{font-size:.66rem;color:var(--muted);font-weight:600}
-.list{padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:#dce7f7}
-.box{background:#090f1d;border:1px dashed #334a78;border-radius:11px;padding:12px;font-size:.89rem;white-space:pre-line;color:#fde68a;margin-top:8px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tag{background:rgba(34,211,238,.12);color:var(--accent);border:1px solid rgba(34,211,238,.35);padding:5px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.history-item{background:#090f1d;border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem;margin-top:8px}
-footer{text-align:center;font-size:.82rem;color:var(--muted);margin-top:4px}
-footer a{color:var(--accent);text-decoration:none}
-.hidden{display:none}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>HookScope — Audit Hook & Planification</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b33;
+      --muted: #94a3b8;
+      --text: #f1f5f9;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --border: #243054;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
+    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    .tab-btn {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 10px; cursor: pointer; font-size: 0.95rem;
+    }
+    .tab-btn.active { border-color: var(--accent); background: #0c2740; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0b1020; color: var(--text); font-size: 0.95rem;
+    }
+    button.primary {
+      background: var(--accent); color: #061322; border: 0; font-weight: 700;
+      padding: 10px 16px; border-radius: 10px; cursor: pointer;
+    }
+    button.ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+    }
+    .frames { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .frames img { width: 110px; height: 150px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .gauge-wrap { display: flex; align-items: center; gap: 16px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #1e293b; color: var(--accent); font-size: 0.85rem; }
+    .toast {
+      position: fixed; right: 16px; bottom: 78px; background: #0f172a; border: 1px solid var(--accent);
+      padding: 10px 14px; border-radius: 10px; display: none; z-index: 50;
+    }
+    .bottom-nav {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0;
+      background: #0e162b; border-top: 1px solid var(--border); justify-content: space-around; padding: 8px 4px;
+    }
+    @media (max-width: 720px) {
+      .tabs.desktop-tabs { display: none; }
+      .bottom-nav { display: flex; }
+    }
+    .skeleton { height: 18px; border-radius: 6px; background: linear-gradient(90deg, #1b2544, #283661, #1b2544); margin: 8px 0; }
+    details { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+    .task-row { display: flex; gap: 10px; align-items: center; padding: 6px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+  </style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <h1><span>MB</span> Automation</h1>
-      <p>Connexion TikTok OAuth · Aperçu profil/vidéo · Audit ancré</p>
-    </div>
-    <div class="top-actions">
-      <span class="badge warn" id="modeBadge">● TikTok · Déconnecté</span>
-      <a class="btn-link" id="btnConnectTikTok" href="/auth/tiktok">Se connecter avec TikTok</a>
-      <button class="btn-sm hidden" id="btnLogoutTikTok" type="button">Déconnecter</button>
-    </div>
-  </header>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4V8z"/>
+        </svg>
+        <span>HookScope</span>
+      </div>
+      <div id="oauth-status">
+        <a class="ghost" href="/auth/tiktok" style="text-decoration:none">Connecter TikTok (optionnel)</a>
+      </div>
+    </header>
 
-  <section class="card">
-    <h2>1 · Compte connecté & contexte vidéo</h2>
+    <div class="tabs desktop-tabs">
+      <button class="tab-btn active" data-tab="audit">Audit du hook</button>
+      <button class="tab-btn" data-tab="generator">Générateur</button>
+      <button class="tab-btn" data-tab="plan">Plan 7 / 30 jours</button>
+      <button class="tab-btn" data-tab="tracker">Suivi manuel</button>
+    </div>
 
-    <div class="account-bar" id="accountBar">
-      <div class="account-info">
-        <img id="acctAvatar" src="" alt="Avatar TikTok" class="hidden">
+    <!-- ONGLET 1: AUDIT -->
+    <section id="tab-audit" class="card">
+      <h2>Audit des 3 premières secondes</h2>
+      <div class="grid">
         <div>
-          <div id="acctName" style="font-weight:800;font-size:.92rem">Mode lien public (aucun compte OAuth connecté)</div>
-          <div id="acctBio" style="font-size:.8rem;color:var(--muted)">Connecte ton compte TikTok pour importer tes vidéos récentes et leurs stats.</div>
+          <label for="video-file">Vidéo locale (extraction 0–3s dans le navigateur)</label>
+          <input id="video-file" type="file" accept="video/*" />
+        </div>
+        <div>
+          <label for="url">Lien TikTok (optionnel)</label>
+          <input id="url" type="url" placeholder="https://www.tiktok.com/@compte/video/..." />
+        </div>
+        <div>
+          <label for="niche">Niche</label>
+          <input id="niche" type="text" placeholder="Ex: productivité, fitness" />
+        </div>
+        <div>
+          <label for="symptom">Constat principal</label>
+          <select id="symptom">
+            <option value="stuck_200">Blocage sous 200-500 vues</option>
+            <option value="low_retention">Chute rapide au début</option>
+            <option value="no_subs">Vues sans abonnés</option>
+            <option value="inconsistent">Irrégularité</option>
+          </select>
+        </div>
+        <div>
+          <label for="frequency">Rythme</label>
+          <select id="frequency">
+            <option value="1-2/semaine">1-2/semaine</option>
+            <option value="3-5/semaine" selected>3-5/semaine</option>
+            <option value="quotidien">quotidien</option>
+          </select>
+        </div>
+        <div>
+          <label for="avg-views">Repère vues déclarées (optionnel)</label>
+          <input id="avg-views" type="number" min="0" placeholder="Ex: 1200" />
         </div>
       </div>
-      <div id="acctStats" style="font-size:.8rem;color:var(--accent);font-weight:700"></div>
-    </div>
+      <div style="margin-top:12px">
+        <label for="first3">Ce qu’on voit/entend dans les 3 premières secondes</label>
+        <textarea id="first3" rows="2" placeholder="Texte écran, geste, phrase d'ouverture..."></textarea>
+      </div>
+      <div class="frames" id="frames-preview"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="primary" id="btn-audit">Auditer le hook</button>
+      </div>
+      <div id="audit-result" style="margin-top:16px"></div>
+    </section>
 
-    <label class="field hidden" id="videoSelectWrap" style="margin-bottom:12px">
-      Choisir une vidéo de ton compte connecté (stats réelles)
-      <select id="videoSelect">
-        <option value="">-- Utiliser un lien manuel ci-dessous --</option>
-      </select>
-    </label>
-
-    <label class="field">
-      Lien d'une vidéo ou d'un profil TikTok
-      <input type="url" id="ttUrl" placeholder="https://www.tiktok.com/@pseudo/video/1234567890">
-    </label>
-
-    <label class="field" style="margin-top:12px">
-      Ce qu'il se passe vraiment dans les 3 premières secondes (texte écran, action, cadrage)
-      <input type="text" id="first3Seconds" placeholder="Ex : gros plan visage + texte blanc '3 erreurs en C' sans musique">
-    </label>
-
-    <div class="grid-2" style="margin-top:12px">
-      <label class="field">
-        Niche / thématique
-        <input type="text" id="niche" placeholder="Ex : tech, motivation, cuisine">
-      </label>
-      <label class="field">
-        Moyenne de vues (5 à 10 dernières vidéos)
-        <input type="number" id="avgViews" min="0" placeholder="Ex : 240">
-      </label>
-      <label class="field">
-        Fréquence de publication
-        <select id="frequency">
-          <option value="1-2/semaine">1 à 2 vidéos / semaine</option>
-          <option value="3-5/semaine" selected>3 à 5 vidéos / semaine</option>
-          <option value="1/jour">1 vidéo / jour</option>
-          <option value="2+/jour">2+ vidéos / jour</option>
-        </select>
-      </label>
-      <label class="field">
-        Symptôme principal
-        <select id="symptom">
-          <option value="stuck_200">Bloqué à 200–350 vues</option>
-          <option value="no_subs">Des vues mais peu d'abonnés</option>
-          <option value="drop">Chute brutale de portée</option>
-          <option value="low_engagement">Peu de commentaires / partages</option>
-        </select>
-      </label>
-    </div>
-
-    <button class="btn-primary" id="btnAnalyze" type="button">⚡ Charger l'aperçu & auditer</button>
-    <div class="status" id="status"></div>
-  </section>
-
-  <section class="card hidden" id="resultCard">
-    <h2>2 · Profil / Vidéo inspectés & Diagnostic</h2>
-
-    <div class="preview-grid">
-      <div class="media-box">
-        <img id="oeThumb" alt="Miniature TikTok" class="hidden">
-        <div id="oeAuthor" style="font-weight:800;color:var(--accent);font-size:.9rem"></div>
-        <div id="oeTitle" style="font-size:.82rem;color:#dce7f7;text-align:center"></div>
-        <div class="profile-links">
-          <a id="linkProfile" href="#" target="_blank" rel="noopener noreferrer" class="hidden">Voir le profil</a>
-          <a id="linkVideo" href="#" target="_blank" rel="noopener noreferrer" class="hidden">Ouvrir la vidéo</a>
+    <!-- ONGLET 2: GENERATEUR -->
+    <section id="tab-generator" class="card" style="display:none">
+      <h2>Générateur de hooks, script & description</h2>
+      <div class="grid">
+        <div>
+          <label for="gen-niche">Sujet / Niche</label>
+          <input id="gen-niche" type="text" placeholder="Ex: habitudes du matin" />
+        </div>
+        <div>
+          <label for="gen-tone">Ton / Langue</label>
+          <select id="gen-tone">
+            <option value="direct">Direct (FR)</option>
+            <option value="pedagogique">Pédagogique (FR)</option>
+            <option value="storytelling">Storytelling (FR)</option>
+            <option value="francophone">Francophone naturel</option>
+            <option value="germanophone">Germanophone (DE)</option>
+          </select>
         </div>
       </div>
-      <div class="embed-wrap" id="embedWrap">
-        <span style="font-size:.84rem;color:var(--muted)">Lecteur intégré indisponible pour ce lien.</span>
+      <div style="margin-top:12px">
+        <button class="primary" id="btn-generate">Générer</button>
       </div>
-    </div>
+      <div id="generator-result" style="margin-top:14px"></div>
+    </section>
 
-    <div class="score-row">
-      <div class="score-circle"><span id="scoreVal">--</span><small>/ 100</small></div>
-      <div style="flex:1">
-        <div id="summaryText" style="font-size:.95rem;font-weight:600"></div>
-        <div id="modeNote" style="font-size:.8rem;color:var(--muted);margin-top:4px"></div>
-        <div id="reasonNote" style="font-size:.78rem;color:var(--gold);margin-top:4px"></div>
+    <!-- ONGLET 3: PLAN -->
+    <section id="tab-plan" class="card" style="display:none">
+      <h2>Calendrier éditorial</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <select id="plan-days" style="max-width:180px">
+          <option value="7">Plan 7 jours</option>
+          <option value="30">Plan 30 jours</option>
+        </select>
+        <button class="primary" id="btn-build-plan">Générer la checklist</button>
+        <button class="ghost" id="btn-export-csv">Exporter CSV</button>
+        <button class="ghost" id="btn-export-ics">Exporter .ics</button>
       </div>
-    </div>
+      <div id="plan-list"></div>
+    </section>
 
-    <h3 style="font-size:.92rem;color:var(--red);margin:10px 0 6px">Blocages détectés</h3>
-    <ul class="list" id="issuesList"></ul>
+    <!-- ONGLET 4: SUIVI MANUEL -->
+    <section id="tab-tracker" class="card" style="display:none">
+      <h2>Suivi manuel des performances</h2>
+      <div class="grid">
+        <div><label>Titre / Hook</label><input id="trk-title" type="text" /></div>
+        <div><label>Vues</label><input id="trk-views" type="number" min="0" value="0" /></div>
+        <div><label>Likes</label><input id="trk-likes" type="number" min="0" value="0" /></div>
+        <div><label>Commentaires</label><input id="trk-comments" type="number" min="0" value="0" /></div>
+        <div><label>Partages</label><input id="trk-shares" type="number" min="0" value="0" /></div>
+        <div><label>Enregistrements</label><input id="trk-saves" type="number" min="0" value="0" /></div>
+      </div>
+      <div style="margin-top:10px"><button class="primary" id="btn-add-trk">Ajouter la vidéo</button></div>
+      <div id="trk-chart" style="margin-top:14px"></div>
+      <div style="overflow-x:auto;margin-top:10px">
+        <table>
+          <thead><tr><th>Vidéo</th><th>Vues</th><th>Likes</th><th>Saves</th><th>Eng. %</th></tr></thead>
+          <tbody id="trk-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 
-    <h3 style="font-size:.92rem;color:var(--green);margin:14px 0 6px">Plan d'action sur 7 jours</h3>
-    <ul class="list" id="planList"></ul>
+  <nav class="bottom-nav">
+    <button class="tab-btn active" data-tab="audit">Audit</button>
+    <button class="tab-btn" data-tab="generator">Générateur</button>
+    <button class="tab-btn" data-tab="plan">Plan</button>
+    <button class="tab-btn" data-tab="tracker">Suivi</button>
+  </nav>
+  <div class="toast" id="toast"></div>
 
-    <h3 style="font-size:.92rem;color:var(--gold);margin:14px 0 6px">3 Hooks viraux recommandés</h3>
-    <ul class="list" id="hooksList"></ul>
+  <script>
+    const state = { frames: [], hooksHistory: [], plan: [], logs: [] };
+    try { state.logs = JSON.parse(localStorage.getItem("hs_logs") || "[]"); } catch {}
 
-    <h3 style="font-size:.92rem;color:var(--accent);margin:14px 0 4px">Script prêt à tourner</h3>
-    <div class="box" id="scriptBox"></div>
-
-    <h3 style="font-size:.92rem;color:var(--accent);margin:14px 0 4px">Description optimisée</h3>
-    <div class="box" id="descBox" style="color:var(--text)"></div>
-
-    <div class="tags" id="tagsBox"></div>
-
-    <div class="row">
-      <button class="btn-sm" id="btnAltAngles" type="button">🔄 Autres angles</button>
-      <button class="btn-sm" id="btnCopyAll" type="button">📋 Copier le rapport</button>
-      <button class="btn-sm" id="btnSaveTest" type="button">💾 Sauvegarder</button>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>3 · Suivi de mes tests</h2>
-    <div id="historyList"><span style="font-size:.84rem;color:var(--muted)">Aucun audit sauvegardé.</span></div>
-  </section>
-
-  <footer>
-    <a href="/terms">Conditions d'utilisation</a>
-    ·
-    <a href="/privacy">Politique de confidentialité</a>
-  </footer>
-</div>
-
-<script>
-const $=id=>document.getElementById(id);
-let lastAudit=null, variation=1, seenHooks=[], lastKey="", connectedVideos=[];
-
-function injectEmbed(html){
-  const wrap=$("embedWrap");
-  wrap.innerHTML="";
-  if(!html){
-    wrap.innerHTML='<span style="font-size:.84rem;color:var(--muted)">Lecteur intégré indisponible pour ce lien.</span>';
-    return;
-  }
-  const tmp=document.createElement("div");
-  tmp.innerHTML=html;
-  const scripts=[...tmp.querySelectorAll("script")];
-  scripts.forEach(s=>s.remove());
-  wrap.appendChild(tmp);
-  for(const s of scripts){
-    const ns=document.createElement("script");
-    ns.src=s.src;
-    ns.async=true;
-    wrap.appendChild(ns);
-  }
-}
-
-async function loadTikTokSession(){
-  try{
-    const res=await fetch("/api/tiktok/me");
-    const data=await res.json();
-    if(!data.connected){
-      $("btnConnectTikTok").classList.remove("hidden");
-      $("btnLogoutTikTok").classList.add("hidden");
-      $("videoSelectWrap").classList.add("hidden");
-      $("modeBadge").textContent="● TikTok · Déconnecté";
-      $("modeBadge").className="badge warn";
-      $("acctName").textContent="Mode lien public (aucun compte OAuth connecté)";
-      $("acctBio").textContent="Connecte ton compte TikTok pour importer tes vidéos récentes et leurs stats.";
-      $("acctStats").textContent="";
-      $("acctAvatar").classList.add("hidden");
-      return;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
-    $("btnConnectTikTok").classList.add("hidden");
-    $("btnLogoutTikTok").classList.remove("hidden");
-    $("modeBadge").textContent="● TikTok · Connecté";
-    $("modeBadge").className="badge";
-
-    const u=data.user||{};
-    $("acctName").textContent=u.display_name || "Compte TikTok connecté";
-    $("acctBio").textContent=u.bio_description || "Session OAuth active";
-    if(u.avatar_url){$("acctAvatar").src=u.avatar_url;$("acctAvatar").classList.remove("hidden");}
-
-    connectedVideos=Array.isArray(data.videos)?data.videos:[];
-    $("acctStats").textContent=`${connectedVideos.length} vidéo(s) chargée(s)`;
-
-    const sel=$("videoSelect");
-    sel.innerHTML='<option value="">-- Utiliser un lien manuel ci-dessous --</option>';
-    for(const v of connectedVideos){
-      const label=(v.title || v.video_description || `Vidéo ${v.id}`).slice(0,55);
-      const views=v.view_count ?? 0;
-      const likes=v.like_count ?? 0;
-      const opt=document.createElement("option");
-      opt.value=String(v.id);
-      opt.textContent=`${label} (${views} vues · ${likes} likes)`;
-      sel.appendChild(opt);
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt || "").then(() => toast("Copié"));
     }
-    $("videoSelectWrap").classList.toggle("hidden", connectedVideos.length===0);
-  }catch{
-    $("status").textContent="Impossible de vérifier la session TikTok.";
-  }
-}
 
-$("videoSelect").onchange=()=>{
-  const vid=$("videoSelect").value;
-  const found=connectedVideos.find(v=>String(v.id)===vid);
-  if(found){
-    if(found.share_url)$("ttUrl").value=found.share_url;
-    if(found.view_count!==undefined)$("avgViews").value=found.view_count;
-  }
-};
-
-$("btnLogoutTikTok").onclick=async()=>{
-  await fetch("/api/tiktok/logout",{method:"POST"});
-  connectedVideos=[];
-  await loadTikTokSession();
-};
-
-async function runAudit(isVariation=false){
-  const payload={
-    selectedVideoId:$("videoSelect").value,
-    url:$("ttUrl").value.trim(),
-    first3Seconds:$("first3Seconds").value.trim(),
-    niche:$("niche").value.trim(),
-    avgViews:$("avgViews").value.trim(),
-    frequency:$("frequency").value,
-    symptom:$("symptom").value,
-    lang:"fr"
-  };
-  const key=JSON.stringify(payload);
-  if(key!==lastKey){variation=1;seenHooks=[];lastKey=key;}
-  else if(isVariation){variation+=1;}
-
-  $("status").textContent=`Inspection & analyse (variante #${variation})…`;
-  $("btnAnalyze").disabled=$("btnAltAngles").disabled=true;
-
-  try{
-    const res=await fetch("/api/analyze",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({...payload,variation,previousHooks:seenHooks.slice(-6)})
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll("section[id^='tab-']").forEach((s) => (s.style.display = "none"));
+        document.getElementById(`tab-${target}`).style.display = "block";
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      });
     });
-    const data=await res.json();
-    if(!res.ok)throw new Error(data.error||"Erreur serveur");
 
-    for(const h of (data.report?.hooks||[])){
-      if(h&&!seenHooks.includes(h))seenHooks.push(h);
+    async function extractFrames(file) {
+      const url = URL.createObjectURL(file);
+      const video = document.createElement("video");
+      video.src = url;
+      video.muted = true;
+      await new Promise((r) => (video.onloadedmetadata = r));
+      const times = [0.2, 1.0, 2.0, 2.9].filter((t) => t < (video.duration || 3));
+      const canvas = document.createElement("canvas");
+      canvas.width = 360;
+      canvas.height = 640;
+      const ctx = canvas.getContext("2d");
+      const out = [];
+      for (const t of times) {
+        video.currentTime = t;
+        await new Promise((r) => (video.onseeked = r));
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        out.push(canvas.toDataURL("image/jpeg", 0.72));
+      }
+      URL.revokeObjectURL(url);
+      return out;
     }
-    lastAudit={payload,data,variation,date:new Date().toLocaleDateString("fr-FR")};
-    renderResult(data,variation);
-    $("status").textContent=data.report?.mode==="fallback"
-      ? `Terminé en mode secours (variante #${variation})`
-      : `Analyse terminée ✔ (variante #${variation})`;
-  }catch(e){
-    $("status").textContent="Erreur : "+e.message;
-  }finally{
-    $("btnAnalyze").disabled=$("btnAltAngles").disabled=false;
-  }
-}
 
-function renderResult({parsed,oembed,facts,report},varNum){
-  $("resultCard").classList.remove("hidden");
+    document.getElementById("video-file").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      toast("Extraction des 3 premières secondes...");
+      state.frames = await extractFrames(file);
+      const wrap = document.getElementById("frames-preview");
+      wrap.replaceChildren();
+      state.frames.forEach((src) => {
+        const img = document.createElement("img");
+        img.src = src;
+        wrap.appendChild(img);
+      });
+    });
 
-  const selected=connectedVideos.find(v=>String(v.id)===String($("videoSelect").value));
-  const thumb=selected?.cover_image_url || oembed?.thumbnailUrl || "";
-  if(thumb){$("oeThumb").src=thumb;$("oeThumb").classList.remove("hidden");}
-  else{$("oeThumb").classList.add("hidden");}
+    function renderGauge(score) {
+      const r = 34;
+      const c = 2 * Math.PI * r;
+      const offset = c * (1 - Math.max(0, Math.min(100, score)) / 100);
+      const div = document.createElement("div");
+      div.className = "gauge-wrap";
+      div.innerHTML = `<svg width="84" height="84" viewBox="0 0 84 84">
+        <circle cx="42" cy="42" r="${r}" stroke="#243054" stroke-width="8" fill="none"/>
+        <circle cx="42" cy="42" r="${r}" stroke="#38bdf8" stroke-width="8" fill="none"
+          stroke-dasharray="${c}" stroke-dashoffset="${offset}" transform="rotate(-90 42 42)"/>
+      </svg>`;
+      const info = document.createElement("div");
+      const num = document.createElement("div");
+      num.style.fontWeight = "700";
+      num.textContent = `${score}/100 · estimation`;
+      const sub = document.createElement("div");
+      sub.style.color = "var(--muted)";
+      sub.style.fontSize = "0.9rem";
+      sub.textContent = "Score indicatif (pas une métrique TikTok privée)";
+      info.append(num, sub);
+      div.appendChild(info);
+      return div;
+    }
 
-  $("oeAuthor").textContent=facts?.handle || oembed?.authorName || parsed?.handle || "Compte TikTok";
-  $("oeTitle").textContent=facts?.caption || oembed?.title || "Aucune légende publique récupérée";
+    function renderReport(container, data) {
+      const r = data.report || {};
+      container.replaceChildren();
+      container.appendChild(renderGauge(Number(r.score || 0)));
 
-  const profileUrl=facts?.profileUrl || oembed?.authorUrl || parsed?.profileUrl || "";
-  if(profileUrl){$("linkProfile").href=profileUrl;$("linkProfile").classList.remove("hidden");}
-  else{$("linkProfile").classList.add("hidden");}
+      const basis = document.createElement("p");
+      basis.style.color = "var(--muted)";
+      basis.style.fontSize = "0.9rem";
+      basis.textContent = r.basis || "";
+      container.appendChild(basis);
 
-  const videoUrl=selected?.share_url || parsed?.normalized || "";
-  if(videoUrl){$("linkVideo").href=videoUrl;$("linkVideo").classList.remove("hidden");}
-  else{$("linkVideo").classList.add("hidden");}
+      const sum = document.createElement("p");
+      sum.textContent = r.summary || "";
+      container.appendChild(sum);
 
-  injectEmbed(oembed?.embedHtml||"");
+      const addSection = (title, itemsOrText) => {
+        const det = document.createElement("details");
+        det.open = true;
+        const sumEl = document.createElement("summary");
+        sumEl.textContent = title;
+        det.appendChild(sumEl);
 
-  const isFallback=report.mode==="fallback";
-  $("modeBadge").textContent=isFallback ? "● Mode secours" : (report.visionUsed ? "● IA + Miniature" : "● IA + Texte");
-  $("modeBadge").className=isFallback ? "badge warn" : "badge";
+        if (Array.isArray(itemsOrText)) {
+          const ul = document.createElement("ul");
+          itemsOrText.forEach((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            ul.appendChild(li);
+          });
+          det.appendChild(ul);
+        } else {
+          const pre = document.createElement("pre");
+          pre.style.whiteSpace = "pre-wrap";
+          pre.textContent = itemsOrText || "";
+          det.appendChild(pre);
+          const btn = document.createElement("button");
+          btn.className = "ghost";
+          btn.textContent = "Copier";
+          btn.onclick = () => copyText(itemsOrText || "");
+          det.appendChild(btn);
+        }
+        container.appendChild(det);
+      };
 
-  $("scoreVal").textContent=report.score ?? "--";
-  $("summaryText").textContent=report.summary || "";
-  const f=facts||{};
-  $("modeNote").textContent=
-    `Preuve : ${report.evidenceLevel || f.evidenceLevel || "declared_only"} · Niche : ${f.niche || "non précisée"} · Légende : ${f.caption ? "lue" : "absente"} · Var #${varNum}`;
-  $("reasonNote").textContent=report.reason ? `Détail : ${report.reason}` : "";
+      addSection("Points à vérifier", r.issues || []);
+      addSection("Hooks proposés", r.hooks || []);
+      addSection("Script", r.script || "");
+      addSection("Description & hashtags", `${r.description || ""} ${(r.hashtags || []).join(" ")}`.trim());
+      state.hooksHistory.push(...(r.hooks || []).slice(0, 3));
+    }
 
-  $("issuesList").innerHTML=(report.issues||[]).map(i=>`<li>${i}</li>`).join("");
-  $("planList").innerHTML=(report.plan7Days||[]).map(i=>`<li>${i}</li>`).join("");
-  $("hooksList").innerHTML=(report.hooks||[]).map(i=>`<li>${i}</li>`).join("");
-  $("scriptBox").textContent=report.script||"";
-  $("descBox").textContent=report.description||"";
-  $("tagsBox").innerHTML=(report.hashtags||[]).map(t=>`<span class="tag">${t}</span>`).join("");
-}
+    async function runAnalyze({ targetContainer, nicheVal, toneVal }) {
+      targetContainer.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+      const payload = {
+        url: document.getElementById("url").value,
+        first3Seconds: document.getElementById("first3").value,
+        niche: nicheVal,
+        symptom: document.getElementById("symptom").value,
+        frequency: document.getElementById("frequency").value,
+        avgViews: document.getElementById("avg-views").value,
+        tone: toneVal,
+        frames: state.frames,
+        previousHooks: state.hooksHistory,
+        variation: state.hooksHistory.length ? 2 : 1,
+      };
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      renderReport(targetContainer, data);
+    }
 
-$("btnAnalyze").onclick=()=>runAudit(false);
-$("btnAltAngles").onclick=()=>runAudit(true);
+    document.getElementById("btn-audit").addEventListener("click", () => {
+      runAnalyze({
+        targetContainer: document.getElementById("audit-result"),
+        nicheVal: document.getElementById("niche").value,
+        toneVal: "direct",
+      });
+    });
 
-$("btnCopyAll").onclick=()=>{
-  if(!lastAudit)return;
-  const r=lastAudit.data.report;
-  const txt=`MB Automation · Score ${r.score}/100\n${r.summary}\n\nBlocages:\n- ${(r.issues||[]).join("\n- ")}\n\nPlan 7 jours:\n- ${(r.plan7Days||[]).join("\n- ")}\n\nHooks:\n- ${(r.hooks||[]).join("\n- ")}\n\nScript:\n${r.script}\n\nDescription:\n${r.description}\n${(r.hashtags||[]).join(" ")}`;
-  navigator.clipboard?.writeText(txt);
-  $("status").textContent="Copié ✔";
-};
+    document.getElementById("btn-generate").addEventListener("click", () => {
+      runAnalyze({
+        targetContainer: document.getElementById("generator-result"),
+        nicheVal: document.getElementById("gen-niche").value,
+        toneVal: document.getElementById("gen-tone").value,
+      });
+    });
 
-const STORE="mb_automation_history_v3";
-function renderHistory(){
-  const list=JSON.parse(localStorage.getItem(STORE)||"[]");
-  if(!list.length){$("historyList").innerHTML='<span style="font-size:.84rem;color:var(--muted)">Aucun audit sauvegardé.</span>';return;}
-  $("historyList").innerHTML=list.map((h,i)=>`
-    <div class="history-item">
-      <div><b>${h.handle||h.niche||"TikTok"}</b> · Score ${h.score}/100<br><span style="color:var(--muted)">${h.date}</span></div>
-      <button class="btn-sm" onclick="delHist(${i})">✕</button>
-    </div>
-  `).join("");
-}
-window.delHist=i=>{const l=JSON.parse(localStorage.getItem(STORE)||"[]");l.splice(i,1);localStorage.setItem(STORE,JSON.stringify(l));renderHistory();};
-$("btnSaveTest").onclick=()=>{
-  if(!lastAudit)return;
-  const l=JSON.parse(localStorage.getItem(STORE)||"[]");
-  l.unshift({date:lastAudit.date,handle:lastAudit.data.facts?.handle||lastAudit.data.parsed?.handle,niche:lastAudit.payload.niche,score:lastAudit.data.report.score});
-  localStorage.setItem(STORE,JSON.stringify(l.slice(0,20)));
-  renderHistory();
-};
+    document.getElementById("btn-build-plan").addEventListener("click", () => {
+      const days = Number(document.getElementById("plan-days").value || 7);
+      const templates = [
+        "Hook preuve chiffrée + 1 exemple",
+        "Erreur fréquente corrigée en 15s",
+        "Réponse en vidéo à un commentaire",
+        "Avant / après montage",
+      ];
+      state.plan = Array.from({ length: days }, (_, i) => ({
+        day: i + 1,
+        text: `Jour ${i + 1} : ${templates[i % templates.length]}`,
+        done: false,
+      }));
+      renderPlan();
+    });
 
-renderHistory();
-loadTikTokSession();
-</script>
+    function renderPlan() {
+      const wrap = document.getElementById("plan-list");
+      wrap.replaceChildren();
+      state.plan.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "task-row";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = item.done;
+        cb.style.width = "auto";
+        cb.onchange = () => { item.done = cb.checked; };
+        const lbl = document.createElement("span");
+        lbl.textContent = item.text;
+        row.append(cb, lbl);
+        wrap.appendChild(row);
+      });
+    }
+
+    function downloadFile(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    }
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const rows = ["jour,action,fait", ...state.plan.map((p) => `${p.day},"${p.text.replace(/"/g, '""')}",${p.done}`)];
+      downloadFile("plan-contenu.csv", rows.join("\n"), "text/csv;charset=utf-8");
+    });
+
+    document.getElementById("btn-export-ics").addEventListener("click", () => {
+      const now = new Date();
+      const events = state.plan.map((p) => {
+        const d = new Date(now.getTime() + (p.day - 1) * 86400000);
+        const stamp = d.toISOString().slice(0, 10).replace(/-/g, "");
+        return `BEGIN:VEVENT\nDTSTART;VALUE=DATE:${stamp}\nSUMMARY:${p.text}\nEND:VEVENT`;
+      });
+      downloadFile("plan-contenu.ics", `BEGIN:VCALENDAR\nVERSION:2.0\n${events.join("\n")}\nEND:VCALENDAR`, "text/calendar");
+    });
+
+    function renderTracker() {
+      const tbody = document.getElementById("trk-body");
+      tbody.replaceChildren();
+      state.logs.forEach((l) => {
+        const tr = document.createElement("tr");
+        const eng = l.views > 0 ? (((l.likes + l.comments + l.shares + l.saves) / l.views) * 100).toFixed(1) : "0.0";
+        [l.title, l.views, l.likes, l.saves, `${eng}%`].forEach((v) => {
+          const td = document.createElement("td");
+          td.textContent = String(v);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      const chart = document.getElementById("trk-chart");
+      chart.replaceChildren();
+      if (!state.logs.length) return;
+      const maxV = Math.max(...state.logs.map((x) => x.views || 1));
+      const bars = state.logs.slice(-6).map((x, i) => {
+        const h = Math.max(8, Math.round(((x.views || 0) / maxV) * 80));
+        return `<rect x="${i * 48 + 10}" y="${90 - h}" width="32" height="${h}" rx="4" fill="#38bdf8"/>`;
+      }).join("");
+      chart.innerHTML = `<svg width="310" height="100" viewBox="0 0 310 100">${bars}</svg>`;
+    }
+
+    document.getElementById("btn-add-trk").addEventListener("click", () => {
+      const entry = {
+        title: document.getElementById("trk-title").value.trim() || "Vidéo sans titre",
+        views: Number(document.getElementById("trk-views").value || 0),
+        likes: Number(document.getElementById("trk-likes").value || 0),
+        comments: Number(document.getElementById("trk-comments").value || 0),
+        shares: Number(document.getElementById("trk-shares").value || 0),
+        saves: Number(document.getElementById("trk-saves").value || 0),
+      };
+      state.logs.push(entry);
+      localStorage.setItem("hs_logs", JSON.stringify(state.logs));
+      renderTracker();
+      toast("Performance enregistrée");
+    });
+
+    fetch("/api/tiktok/me").then((r) => r.json()).then((me) => {
+      if (me.connected && me.user?.display_name) {
+        const box = document.getElementById("oauth-status");
+        box.innerHTML = '<span class="badge" id="tk-name"></span>';
+        document.getElementById("tk-name").textContent = `TikTok : ${me.user.display_name}`;
+      }
+    }).catch(() => {});
+    renderTracker();
+  </script>
 </body>
 </html>
